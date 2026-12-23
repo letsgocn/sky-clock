@@ -42,7 +42,7 @@ export default function useNotification({ eventData, currentDate }) {
     const notificationWindow = eventData.notification?.minutes ?? 5;
 
     const shouldNotify = isActive
-        && eventData.isToday()
+        && eventData.isToday(date)
         && minutesToNextEvent <= notificationWindow
         && lastNotification < currentDate.getTime()
         && lastNotification < (date.getTime() - (notificationWindow + 1) * 60000);

@@ -82,6 +82,38 @@ test.each([
     expect(notification).toHaveBeenCalledTimes(expectedCount);
 });
 
+// Shows run at 0, 4, 8, 12, 16 and 20 o'clock Sky time on the 1st; Sky time is UTC-8 here
+test('Fireworks Festival counts down to and announces each show on the 1st', () => {
+    const notifiedAt = [];
+    const notification = mockNotification('granted');
+    let now = new Date('2027-01-01T07:00:00Z');
+    notification.mockImplementation(() => {
+        notifiedAt.push(now.toISOString().slice(0, 16));
+        return { close: jest.fn() };
+    });
+    localStorage.setItem('fireworksFestival-isSubscribed', 'true');
+    localStorage.setItem('fireworksFestival-lastNotification', '1');
+    jest.setSystemTime(now);
+    const Events = loadEvents();
+    const { rerender } = render(<Events currentDate={now} />);
+    const showAt = (time) => {
+        now = new Date(time);
+        jest.setSystemTime(now);
+        rerender(<Events currentDate={now} />);
+        return screen.getByText('Fireworks Festival').closest('tr').lastChild.textContent;
+    };
+
+    for (let time = now.getTime(); time < Date.parse('2027-01-02T09:00:00Z'); time += 60000) showAt(time);
+
+    expect(notifiedAt).toEqual([
+        '2027-01-01T07:55', '2027-01-01T11:55', '2027-01-01T15:55',
+        '2027-01-01T19:55', '2027-01-01T23:55', '2027-01-02T03:55'
+    ]);
+    expect(showAt('2027-01-01T09:30:00Z')).toBe('2h 30m');
+    expect(showAt('2027-01-01T11:59:00Z')).toBe('0h 1m');
+    expect(showAt('2027-01-02T04:30:00Z')).toBe('');
+});
+
 test('asks for permission only when a bell is clicked', async () => {
     const notification = mockNotification('default', 'granted');
     const Events = loadEvents();

@@ -35,8 +35,8 @@ export default function Event({ eventData, currentDate, isCollapsed }) {
                     onClick={toggleNotificationSubscription} />
             </td>
             <td>{eventData.name}</td>
-            <td>{eventData.isToday() ? TimeDayDisplay() : 'No event today'}</td>
-            <td>{eventData.isToday() ? `${hoursOffset}h ${minutesOffset}m` : ''}</td>
+            <td>{eventData.hasEventToday ? TimeDayDisplay() : 'No event today'}</td>
+            <td>{eventData.hasEventToday ? `${hoursOffset}h ${minutesOffset}m` : ''}</td>
         </tr>
         {permissionMessage && (
             <tr className="event-message">

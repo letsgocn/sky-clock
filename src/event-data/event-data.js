@@ -102,7 +102,7 @@ const eventDefinitionsBase = {
         key: eventNames.DREAMS_SKATER,
         type: eventTypes.WAX,
         period: getHours(2),
-        isToday: () => [5, 6, 7].includes(getCurrentDay(Date.now())),
+        isToday: (date = Date.now()) => [5, 6, 7].includes(getCurrentDay(date)),
         hour: (hour) => (hour + 1) % 2,
         minute: (minute) => 0 - minute,
         notification: {
@@ -186,8 +186,8 @@ const eventDefinitionsBase = {
         key: eventNames.FIREWORKS_FESTIVAL,
         type: eventTypes.CONCERT,
         period: getHours(4),
-        isToday: () => getDayOfTheMonth(new Date()) === 1,
-        hour: (hour) => (hour + 1) % 2,
+        isToday: (date = Date.now()) => getDayOfTheMonth(date) === 1,
+        hour: (hour) => hour % 4,
         minute: (minute) => 0 - minute
     },
     [eventNames.WEEKLY_RESET]: {

@@ -6,8 +6,12 @@ function buildEventRecords(currentDate) {
         .map((eventKeyName) => {
             const eventData = eventDefinitions[eventKeyName];
 
+            const offsetData = getEventOffset(eventData, currentDate);
+
             return {
-                offsetData: getEventOffset(eventData, currentDate),
+                offsetData,
+                // After the last run of the day, the next slot can fall on a day without the event
+                hasEventToday: eventData.isToday() && eventData.isToday(offsetData.date),
                 ...eventData
             };
         });
@@ -27,7 +31,7 @@ function sortEventRecords(eventRecords) {
         const positionsAreEqual = position1 === position2;
         const position1IsGreater = position1 > position2;
 
-        const noEventToday = !eventRecord1.isToday();
+        const noEventToday = !eventRecord1.hasEventToday;
 
         if (position1IsGreater || (positionsAreEqual && (noEventToday || offset1IsGreater))) {
             return 1;
