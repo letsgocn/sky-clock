@@ -1,0 +1,132 @@
+/* Styles for the static footer in public/index.html */
+.site-footer {
+  padding: 3.5rem var(--page-gutter) 2rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-footer-bg);
+}
+
+.site-footer-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.site-footer h1,
+.site-footer h2,
+.site-footer p,
+.site-footer ul,
+.site-footer blockquote {
+  margin: 0;
+}
+
+.site-footer h1,
+.site-footer h2 {
+  line-height: 1.25;
+  color: var(--color-text-head);
+  text-wrap: balance;
+}
+
+.site-footer h1,
+.footer-closing h2 {
+  font-size: 1.75rem;
+}
+
+.footer-intro,
+.footer-closing {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-tagline,
+.footer-closing p,
+.footer-note,
+.site-footer cite {
+  color: var(--color-text-accent);
+}
+
+.footer-tagline {
+  font-size: 1.125rem;
+}
+
+.footer-intro .footer-lead {
+  margin-top: 1rem;
+}
+
+.footer-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 2.5rem 0;
+}
+
+.footer-panel {
+  padding: 1.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.footer-panel h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.footer-panel ul {
+  padding-left: 1.2rem;
+}
+
+.footer-panel li + li,
+.footer-panel li ul {
+  margin-top: 0.6rem;
+}
+
+.footer-panel li::marker {
+  color: var(--color-link);
+}
+
+.footer-panel li ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.footer-panel blockquote {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface-raised);
+}
+
+.footer-panel blockquote + blockquote {
+  margin-top: 0.75rem;
+}
+
+.site-footer cite {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-style: normal;
+}
+
+.footer-panel .footer-note {
+  margin-top: 1.25rem;
+}
+
+.footer-closing h2 {
+  margin-bottom: 0.5rem;
+}
+
+.site-footer .footer-copyright {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-accent);
+}
+
+@media screen and (max-width: 700px) {
+  .footer-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-panel {
+    padding: 1.25rem;
+  }
+}

@@ -1,31 +1,39 @@
+.clock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 1.25rem 0 2rem;
+}
+
 .clock-display {
-    float: left;
-    width: 50%;
     text-align: center;
-    font-size: 2.2em;
-    padding-top: 0.8em;
-    padding-bottom: 0.8em;
 }
 
-.clock-display > .label, .clock-display > .time {
+.clock-display + .clock-display {
+    border-left: 1px solid var(--color-border);
+}
+
+.clock-display > .label,
+.clock-display > .time {
     display: block;
-    color: var(--color-text-accent-dark);
 }
 
-div.clock-display > span.label {
+.clock-display > .label {
+    font-size: 0.95rem;
     color: var(--color-text-accent);
 }
 
-.clock::after {
-    content: "";
-    clear: both;
-    display: table;
+.clock-display > .time {
+    font-size: clamp(1.9rem, 8.5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-head);
 }
 
-@media screen and (max-width: 600px) {
-    .clock-display {
-        float: none;
-        text-align: center;
-        width: 100%;
-    }
+[data-theme="light"] .clock-display > .label {
+    color: var(--color-text-head);
+}
+
+[data-theme="light"] .clock-display + .clock-display {
+    border-left-color: rgba(18, 56, 77, 0.2);
 }

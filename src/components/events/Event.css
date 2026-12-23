@@ -1,14 +1,27 @@
-th.notification, td.notification {
-  width: 20px;
+#events .notification {
+  width: 3.5rem;
+  padding: 0;
   text-align: center;
-  font-weight: bold;
 }
 
 td .bell {
+  box-sizing: content-box;
+  padding: 0.75rem;
+  vertical-align: middle;
   color: var(--color-bell);
   cursor: pointer;
 }
 
+td .bell:hover {
+  color: var(--color-link);
+}
+
 td .bell[data-active="true"] {
   color: var(--color-bell-active);
+}
+
+@media screen and (max-width: 600px) {
+  #events .notification {
+    width: 2.75rem;
+  }
 }

@@ -1,53 +1,60 @@
+/* Light theme: morning sky */
 :root {
-  /* Text */
-  --color-text-primary: #000;
-  --color-text-accent: #999;
-  --color-text-accent-dark: #333;
-  --color-text-head: #fff;
-  
-  /* Background */
-  --color-bg-primary: #fff;
-  --color-bg-accent: #87CEEB;
-  --color-bg-accent-hover: #6cb3d6;
+  color-scheme: light;
 
-  /* Table */
-  --color-tr-head: #efefef;
-  --color-tr-even: #fff;
-  --color-tr-odd: #eafaff;
+  /* Text */
+  --color-text-primary: #17303f;
+  --color-text-accent: #4d6876;
+  --color-text-head: #12384d;
+
+  /* Background */
+  --color-bg-primary: #f4fafd;
+  --color-bg-accent: #a9dcf1;
+  --color-surface: #ffffff;
+  --color-surface-raised: #eaf5fa;
+  --color-surface-hover: #dceef6;
+  --color-border: #d5e6ee;
 
   /* Footer */
-  --color-footer-bg: #eafaff;
+  --color-footer-bg: #e6f3f9;
 
-  /* Links */
-  --color-link: #0000EE;
-  --color-link-visited: #551A8B;
+  /* Links and accents */
+  --color-link: #0b6a94;
+  --color-bell: #9db3be;
+  --color-bell-active: #c47a08;
 
-  --color-bell: #ccc;
-  --color-bell-active: #1e89b4;
+  /* Shape */
+  --page-width: 45rem;
+  --page-gutter: 1rem;
+  --radius: 14px;
+  --radius-small: 8px;
+  --shadow: 0 8px 28px rgba(23, 72, 98, 0.1);
 }
 
-/* Background base colors: #070F16, #0B1823, #102233, #152D42, #1A3751 */
+/* Dark theme: night sky */
 [data-theme="dark"] {
+  color-scheme: dark;
+
   /* Text */
-  --color-text-primary: #fff;  
-  --color-text-accent: #909090;
-  --color-text-accent-dark: #e3e3e3;
-  --color-text-head: #fff;
+  --color-text-primary: #e4eef4;
+  --color-text-accent: #96adbb;
+  --color-text-head: #f2f9fd;
 
   /* Background */
-  --color-bg-primary: #070F16;
-  --color-bg-accent: #102233;
-  --color-bg-accent-hover: #0B1823;
-
-  /* Table */
-  --color-tr-head: #102233;
-  --color-tr-even: #070F16;
-  --color-tr-odd: #0B1823;
+  --color-bg-primary: #070f16;
+  --color-bg-accent: #1a3751;
+  --color-surface: #0b1823;
+  --color-surface-raised: #102233;
+  --color-surface-hover: #152d42;
+  --color-border: #1c3448;
 
   /* Footer */
-  --color-footer-bg: #0B1823;
+  --color-footer-bg: #0a141e;
 
-  /* Links */
-  --color-link: #6f7af0;
-  --color-link-visited: #904ecd;
+  /* Links and accents */
+  --color-link: #87ceeb;
+  --color-bell: #557082;
+  --color-bell-active: #f5bd5a;
+
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 }

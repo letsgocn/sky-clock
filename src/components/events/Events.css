@@ -1,71 +1,119 @@
 .events-table {
-    text-align: center;
-    padding-top: 1.6em;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow);
 }
 
 #events {
     table-layout: fixed;
-    margin: 0 auto; 
-    border-collapse: collapse;
-    max-width: 600px;
     width: 100%;
+    border-collapse: collapse;
 }
 
-th, td {
+#events th,
+#events td {
+    padding: 0.7rem 0.5rem;
     text-align: left;
-    margin: 0;
-    padding: 0.4em;
-    overflow: hidden; 
+    overflow-wrap: break-word;
 }
 
-td + td, th + th {
-    padding-left: 2.8em;
-    padding-bottom: 0.5em;
+#events th:last-child,
+#events td:last-child {
+    padding-right: 1.25rem;
 }
 
-tbody tr:nth-child(2n) {
-    background-color: var(--color-tr-even);
+#events th {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-accent);
 }
 
-th .bell {
-    color: #999;
+#events th:nth-child(3),
+#events th:nth-child(4) {
+    width: 24%;
 }
 
-tbody tr:nth-child(2n+1) {
-    background-color: var(--color-tr-odd);
+#events th:last-child,
+#events .event td:last-child {
+    text-align: right;
 }
 
-table tbody tr.heading {
-    background-color: var(--color-tr-head);
+#events .event td {
+    border-top: 1px solid var(--color-border);
+    font-variant-numeric: tabular-nums;
 }
 
-table tbody tr.heading.collapsible:hover {
-    background-color: var(--color-bg-accent-hover);
-    color: var(--color-text-accent-dark); 
+#events .heading + .event td {
+    border-top: 0;
 }
 
-tr.heading td {
+#events .event:hover td {
+    background-color: var(--color-surface-raised);
+}
+
+#events .heading td {
+    padding: 0.6rem 1.25rem;
+    background-color: var(--color-surface-raised);
+    font-weight: 600;
+}
+
+#events .heading.collapsible + .heading td {
+    border-top: 1px solid var(--color-border);
+}
+
+#events .heading.collapsible:hover td {
+    background-color: var(--color-surface-hover);
+}
+
+#events .heading:not(.collapsible) td {
+    padding: 1rem 1.25rem;
     text-align: center;
-    font-weight: bold;
 }
 
 .group-heading-container {
     display: flex;
     align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-.group-heading-container .group-text {
-    text-align: center;
-    margin-right: auto;
-    margin-left: auto;
+    justify-content: space-between;
 }
 
 .group-heading-container .arrow {
-    position: absolute;
-    right: 0;
-    font-size: 1.2em;
-    padding-left: 10px;
+    font-size: 0.75rem;
     color: var(--color-text-accent);
+}
+
+@media screen and (max-width: 600px) {
+    #events {
+        font-size: 0.9375rem;
+    }
+
+    #events th,
+    #events td {
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
+    }
+
+    #events th:last-child,
+    #events td:last-child {
+        padding-right: 0.9rem;
+    }
+
+    #events .heading td {
+        padding-left: 0.9rem;
+    }
+
+    #events th:nth-child(3),
+    #events th:nth-child(4) {
+        width: 26%;
+    }
+
+    #events .event td:nth-child(3) {
+        padding-right: 0;
+    }
+
+    #events .event td:nth-child(4) {
+        padding-left: 0;
+        white-space: nowrap;
+    }
 }
