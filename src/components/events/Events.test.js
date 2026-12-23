@@ -66,6 +66,22 @@ test('notifies while the group is collapsed', () => {
     expect(notification).toHaveBeenCalledTimes(1);
 });
 
+test.each([
+    ['Wednesday', '2026-12-23T08:57:00Z', 0],
+    ['Friday', '2026-12-25T08:57:00Z', 1]
+])('Dreams Skater on %s', (_, time, expectedCount) => {
+    const now = new Date(time);
+    jest.setSystemTime(now);
+    const notification = mockNotification('granted');
+    localStorage.setItem('dreamsSkater-isSubscribed', 'true');
+    localStorage.setItem('dreamsSkater-lastNotification', '1');
+    const Events = loadEvents();
+
+    render(<Events currentDate={now} />);
+
+    expect(notification).toHaveBeenCalledTimes(expectedCount);
+});
+
 test('asks for permission only when a bell is clicked', async () => {
     const notification = mockNotification('default', 'granted');
     const Events = loadEvents();
