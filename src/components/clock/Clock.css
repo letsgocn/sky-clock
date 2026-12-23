@@ -1,7 +1,7 @@
 .clock {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    padding: 1.25rem 0 2rem;
+    padding: 1.25rem 0;
 }
 
 .clock-display {

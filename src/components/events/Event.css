@@ -20,8 +20,18 @@ td .bell[data-active="true"] {
   color: var(--color-bell-active);
 }
 
+#events .event-message td {
+  padding: 0 1.25rem 0.8rem 4rem;
+  font-size: 0.875rem;
+  color: var(--color-text-primary);
+}
+
 @media screen and (max-width: 600px) {
   #events .notification {
     width: 2.75rem;
+  }
+
+  #events .event-message td {
+    padding-left: 3.05rem;
   }
 }

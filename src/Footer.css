@@ -25,20 +25,17 @@
   text-wrap: balance;
 }
 
-.site-footer h1,
-.footer-closing h2 {
+.site-footer h1 {
   font-size: 1.75rem;
 }
 
-.footer-intro,
-.footer-closing {
+.footer-intro {
   max-width: 42rem;
   margin: 0 auto;
   text-align: center;
 }
 
 .footer-tagline,
-.footer-closing p,
 .footer-note,
 .site-footer cite {
   color: var(--color-text-accent);
@@ -108,10 +105,6 @@
 
 .footer-panel .footer-note {
   margin-top: 1.25rem;
-}
-
-.footer-closing h2 {
-  margin-bottom: 0.5rem;
 }
 
 .site-footer .footer-copyright {

@@ -45,10 +45,11 @@ export default function Events({ currentDate }) {
                                         isCollapsed={collapsedGroups.has(eventData.group)}
                                         onToggle={() => toggleGroupCollapse(eventData.group)}
                                     />
-                                ) : !collapsedGroups.has(eventData.type.name) && eventData.showInClock() ? (
+                                ) : eventData.showInClock() ? (
                                     <Event
                                         eventData={eventData}
                                         currentDate={currentDate}
+                                        isCollapsed={collapsedGroups.has(eventData.type.name)}
                                         key={eventData.key}
                                     />
                                 ) : null

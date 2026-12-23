@@ -6,8 +6,8 @@ import "./Event.css";
 import useNotification from "../../hooks/useNotification";
 
 
-export default function Event({ eventData, currentDate }) {
-    const [isSubscribed, toggleNotificationSubscription] = useNotification({ eventData, currentDate });
+export default function Event({ eventData, currentDate, isCollapsed }) {
+    const [isSubscribed, toggleNotificationSubscription, permissionMessage] = useNotification({ eventData, currentDate });
     const { day, hour, minute, hoursOffset, minutesOffset } = eventData.offsetData;
 
     const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -22,7 +22,10 @@ export default function Event({ eventData, currentDate }) {
         );
     }
 
-    return (
+    // Collapsed events stay mounted so their notifications keep working
+    if (isCollapsed) return null;
+
+    return (<>
         <tr className="event">
             <td className="notification">
                 <FontAwesomeIcon
@@ -35,5 +38,10 @@ export default function Event({ eventData, currentDate }) {
             <td>{eventData.isToday() ? TimeDayDisplay() : 'No event today'}</td>
             <td>{eventData.isToday() ? `${hoursOffset}h ${minutesOffset}m` : ''}</td>
         </tr>
-    );
+        {permissionMessage && (
+            <tr className="event-message">
+                <td colSpan="4" role="status">{permissionMessage}</td>
+            </tr>
+        )}
+    </>);
 }

@@ -17,6 +17,19 @@
   padding: 0 var(--page-gutter) 3.5rem;
 }
 
+.notification-tip {
+  max-width: 34rem;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.95rem;
+  color: var(--color-text-accent);
+}
+
+.notification-tip strong {
+  color: var(--color-text-head);
+}
+
 .theme {
   position: absolute;
   top: 1.35rem;

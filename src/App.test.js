@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the clocks and events', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText('Sky Mean Time:')).toBeInTheDocument();
+  expect(screen.getByText('Local Time:')).toBeInTheDocument();
+  expect(screen.getByText('Geyser')).toBeInTheDocument();
 });

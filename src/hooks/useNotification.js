@@ -1,5 +1,16 @@
+import { useEffect, useState } from "react";
 import useLocalstorage from "./localstorage";
-import { notify } from "../services/notification-service";
+import {
+    getNotificationPermission,
+    notify,
+    requestNotificationPermission
+} from "../services/notification-service";
+
+const permissionMessages = {
+    default: "Notifications aren't allowed yet. Click the bell again and choose Allow.",
+    denied: "Notifications are blocked. Allow them for this site in your browser settings, then click the bell again.",
+    unsupported: "This browser can't show event notifications. Try Sky Clock on a computer."
+};
 
 function buildNotification(eventData, minutesToNextEvent) {
     const notification = {
@@ -21,26 +32,45 @@ export default function useNotification({ eventData, currentDate }) {
 
     const [lastNotification, setLastNotification] = useLocalstorage(notificationKey, new Date().getTime());
     const [isSubscribed, setSubscription] = useLocalstorage(subscriptionKey, false);
+    const [showPermissionMessage, setShowPermissionMessage] = useState(false);
+
+    // A subscription only counts while the browser is allowed to show it
+    const permission = getNotificationPermission();
+    const isActive = isSubscribed && permission === 'granted';
 
     const minutesToNextEvent = hoursOffset * 60 + minutesOffset;
     const notificationWindow = eventData.notification?.minutes ?? 5;
 
-    const shouldNotify = isSubscribed
+    const shouldNotify = isActive
         && minutesToNextEvent <= notificationWindow
         && lastNotification < currentDate.getTime()
         && lastNotification < (date.getTime() - (notificationWindow + 1) * 60000);
 
-    if (shouldNotify) {
-        const notification = buildNotification(eventData, minutesToNextEvent);
-        notify(notification);
+    useEffect(() => {
+        if (!shouldNotify) return;
 
+        notify(buildNotification(eventData, minutesToNextEvent));
         setLastNotification(currentDate.getTime());
+    });
+
+    const toggleNotificationSubscription = async () => {
+        if (isActive) {
+            setSubscription(false);
+            return;
+        }
+
+        const newPermission = await requestNotificationPermission();
+        const isGranted = newPermission === 'granted';
+
+        setShowPermissionMessage(!isGranted);
+
+        if (isGranted) {
+            setSubscription(true);
+            setLastNotification(currentDate.getTime());
+        }
     }
 
-    const toggleNotificationSubscription = () => {
-        setSubscription(!isSubscribed);
-        setLastNotification(currentDate.getTime());
-    }
+    const permissionMessage = showPermissionMessage ? permissionMessages[permission] : undefined;
 
-    return [isSubscribed, toggleNotificationSubscription];
+    return [isActive, toggleNotificationSubscription, permissionMessage];
 }

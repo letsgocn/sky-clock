@@ -29,6 +29,9 @@ function App() {
       <div className='main'>
         <main>
           <Clock date={currentDate}></Clock>
+          <p className="notification-tip">
+            <strong>Never miss an event again.</strong> Click the 🔔 icon to receive event notifications. Bookmark Sky Clock and let the sky guide your time.
+          </p>
           <Events currentDate={currentDate}></Events>
         </main>
       </div>
